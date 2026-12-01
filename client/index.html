@@ -4,14 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sugeng Rawuh ing Salatiga</title>
-  
+
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  
-  <!-- Google Fonts: Cinzel & Plus Jakarta Sans -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Google Fonts: Cinzel & Plus Jakarta Sans (display=swap) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <!-- ================= CUSTOM CSS KHUSUS INDEX.HTML ================= -->
   <style>
@@ -19,7 +19,7 @@
       font-family: 'Plus Jakarta Sans', sans-serif;
       margin: 0;
       padding: 0;
-      overflow: hidden;
+      overflow-x: hidden;
       background-color: #07130c;
     }
 
@@ -43,11 +43,16 @@
       filter: brightness(0.85) contrast(1.05);
     }
 
+    /* Ambient Poster Mode untuk Save-Data / Jaringan Lambat / Reduced Motion */
+    .video-bg.ambient-poster-mode {
+      filter: brightness(0.8) contrast(1.06);
+    }
+
     /* Overlay Halus & Hangat */
     .video-overlay {
       position: fixed;
       inset: 0;
-      background: radial-gradient(circle at center, rgba(13, 40, 24, 0.25) 0%, rgba(5, 15, 10, 0.7) 100%);
+      background: radial-gradient(circle at center, rgba(13, 40, 24, 0.25) 0%, rgba(5, 15, 10, 0.72) 100%);
       z-index: -1;
     }
 
@@ -123,33 +128,62 @@
       background: linear-gradient(135deg, #d4a373 0%, #faedcd 50%, #c28e5c 100%);
       color: #07130c;
       box-shadow: 0 8px 25px rgba(212, 163, 115, 0.35);
-      transition: all 0.3s ease;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
 
     .btn-gold:hover {
       transform: translateY(-2px) scale(1.02);
       box-shadow: 0 12px 30px rgba(212, 163, 115, 0.5);
     }
+
+    @media (max-width: 768px) {
+      .welcome-card {
+        background: rgba(11, 34, 21, 0.86);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .welcome-card, .title-reveal {
+        animation: none !important;
+        opacity: 1 !important;
+        filter: none !important;
+        transform: none !important;
+      }
+      .typing-cursor {
+        animation: none !important;
+      }
+    }
   </style>
 </head>
 <body class="min-h-screen flex items-center justify-center p-4">
 
-  <!-- ================= VIDEO BACKGROUND ================= -->
-  <video autoplay muted loop playsinline class="video-bg">
-    <source src="background.mp4" type="video/mp4" />
-  </video>
+  <!-- ================= VIDEO BACKGROUND (NETWORK & MOTION AWARE) ================= -->
+  <video
+    id="ambient-bg-video"
+    poster="background-poster.webp"
+    preload="none"
+    muted
+    loop
+    playsinline
+    data-video-src="background.mp4"
+    class="video-bg"
+    aria-hidden="true"
+  ></video>
   <div class="video-overlay"></div>
 
   <!-- ================= KONTEN SAMBUTAN ================= -->
-  <main class="welcome-card max-w-2xl w-full p-8 sm:p-12 rounded-3xl text-center relative z-10">
-    
+  <main class="welcome-card max-w-2xl w-full p-6 sm:p-12 rounded-3xl text-center relative z-10">
+
     <!-- Ikon Daun Tradisional -->
     <div class="w-16 h-16 mx-auto mb-6 rounded-2xl bg-gradient-to-br from-[#1b4332] to-[#07130c] border border-[#d4a373]/80 flex items-center justify-center text-3xl shadow-lg">
       🌿
     </div>
 
     <!-- Badge Etnik -->
-    <div class="inline-flex items-center gap-2 bg-[#07130c]/80 border border-[#d4a373]/50 text-[#d4a373] text-xs font-bold px-4 py-1.5 rounded-full mb-4 uppercase tracking-widest">
+    <div class="inline-flex items-center gap-2 bg-[#07130c]/80 border border-[#d4a373]/50 text-[#d4a373] text-[11px] sm:text-xs font-bold px-4 py-1.5 rounded-full mb-4 uppercase tracking-widest">
       <span>❖</span>
       <span>Kutha Salatiga • Jawa Tengah</span>
       <span>❖</span>
@@ -157,13 +191,13 @@
 
     <!-- Judul Sambutan Utama (Dengan Animasi Focus Reveal dari Atas) -->
     <h1 class="title-reveal text-3xl sm:text-5xl font-black font-heritage gold-glow leading-tight">
-      "Sugeng Rawuh & Monggo Pinarak"
+      "Sugeng Rawuh &amp; Monggo Pinarak"
     </h1>
 
     <!-- Typing Subtext Container -->
     <div class="min-h-[56px] sm:min-h-[48px] flex items-center justify-center mt-4">
       <p class="text-sm sm:text-base text-[#faedcd]/90 leading-relaxed font-medium">
-        <span id="typed-text"></span><span class="typing-cursor"></span>
+        <span id="typed-text"></span><span class="typing-cursor" aria-hidden="true"></span>
       </p>
     </div>
 
@@ -177,7 +211,7 @@
 
   </main>
 
-  <!-- ================= SCRIPT TYPEWRITER KHUSUS INDEX.HTML ================= -->
+  <!-- ================= SCRIPT NETWORK-AWARE VIDEO & TYPEWRITER ================= -->
   <script>
     const sentences = [
       "Rasakake hawa adhem lereng Merbabu lan segering sumber banyu alami.",
@@ -187,14 +221,39 @@
     ];
 
     const typedTextElement = document.getElementById("typed-text");
-    
+    const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    function initAmbientVideo() {
+      const video = document.getElementById("ambient-bg-video");
+      if (!video) return;
+      const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+      const saveData = Boolean(conn && conn.saveData === true);
+      const slowNetwork = Boolean(conn && ["slow-2g", "2g"].includes(conn.effectiveType));
+      const reduceMotion = reducedMotionQuery.matches;
+
+      if (saveData || slowNetwork || reduceMotion) {
+        video.classList.add("ambient-poster-mode");
+        return;
+      }
+
+      const src = video.dataset.videoSrc;
+      if (src && !video.getAttribute("src")) {
+        video.preload = "metadata";
+        video.src = src;
+        const playPromise = video.play();
+        if (playPromise && typeof playPromise.catch === "function") {
+          playPromise.catch(() => {});
+        }
+      }
+    }
+
     let sentenceIndex = 0;
     let charIndex = 0;
     let isDeleting = false;
-    
-    const typingSpeed = 50;      // Kecepatan ketik per huruf
-    const deletingSpeed = 22;    // Kecepatan hapus per huruf
-    const pauseDelay = 2300;     // Waktu jeda membaca kalimat
+
+    const typingSpeed = 50;
+    const deletingSpeed = 22;
+    const pauseDelay = 2300;
 
     function typeEffect() {
       const currentSentence = sentences[sentenceIndex];
@@ -222,9 +281,13 @@
       setTimeout(typeEffect, speed);
     }
 
-    // Memulai efek typing setelah judul selesai muncul
     window.addEventListener("DOMContentLoaded", () => {
-      setTimeout(typeEffect, 900);
+      initAmbientVideo();
+      if (reducedMotionQuery.matches) {
+        typedTextElement.textContent = sentences[0];
+      } else {
+        setTimeout(typeEffect, 900);
+      }
     });
   </script>
 

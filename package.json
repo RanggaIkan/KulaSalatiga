@@ -1,0 +1,11 @@
+{
+  "name": "kula-salatiga",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "npm --prefix server start",
+    "lint": "npm --prefix server run lint",
+    "test": "npm --prefix server test"
+  }
+}
