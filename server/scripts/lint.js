@@ -74,6 +74,8 @@ const requiredMedia = [
   "client/assets/gethuk-kethek.webp",
   "client/assets/soto-esto-salatiga.webp",
   "client/assets/kedai-kafe.webp",
+  "client/assets/kulasalatiga-logo.webp",
+  "client/assets/favicon.png",
 ];
 
 for (const rel of requiredMedia) {
